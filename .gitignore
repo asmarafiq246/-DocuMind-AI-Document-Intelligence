@@ -1,0 +1,19 @@
+
+# Environment variables and API keys
+.env
+.env.*
+
+# Python virtual environment
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# ChromaDB storage
+chroma_db/
+
+# Temporary files
+*.log
+.DS_Store
+utils/vector_store_backup.py

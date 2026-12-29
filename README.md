@@ -1,139 +1,129 @@
-# 📄 DocuMind — AI Document Intelligence
+# 📄 DocuMind — AI Document Intelligence Assistant
 
 **Your AI-Powered Document Intelligence Assistant**
 
-DocuMind is an AI-powered document intelligence application that helps users understand PDF documents through automated summarization, information extraction, document classification, and question answering.
+DocuMind is an AI-powered document intelligence application that helps users upload PDF documents, extract information, generate summaries, identify document types, extract invoice details, and ask questions about their documents using Retrieval-Augmented Generation (RAG).
+
+🌐 **Live Demo:** https://mspwqdjot6vmgnexsvhdih.streamlit.app/
 
 ## 🚀 Features
 
 - **PDF Upload:** Upload PDF documents for processing.
-- **Text Extraction:** Extract text from uploaded PDF files.
-- **AI Document Summarization:** Generate concise summaries using Google Gemini.
-- **Document Classification:** Automatically identify document types.
-- **Invoice Information Extraction:** Extract important invoice fields such as supplier, invoice number, dates, subtotal, tax, and grand total.
-- **Ask Your Document:** Ask questions about uploaded documents using Retrieval-Augmented Generation (RAG).
-- **Source References:** Display relevant source-page references with answers.
-- **Vector Search:** Store and retrieve document chunks using ChromaDB.
+- **Text Extraction:** Extract text from PDF files.
+- **AI Document Summarization:** Generate summaries using Google Gemini.
+- **Document Type Detection:** Identify document categories.
+- **Invoice Information Extraction:** Extract important invoice details.
+- **Ask Your Document:** Ask questions and receive AI-generated answers based on document content.
+- **RAG Pipeline:** Retrieve relevant document chunks using ChromaDB.
+- **Source References:** Display source page references with answers.
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Application development |
-| Streamlit | User interface |
-| Google Gemini API | AI generation and document understanding |
-| PyMuPDF | PDF text extraction |
-| Sentence Transformers | Text embeddings |
+| Python | Backend programming |
+| Streamlit | Web application interface |
+| Google Gemini API | AI responses and summarization |
 | ChromaDB | Vector database |
+| Sentence Transformers | Text embeddings |
+| PyMuPDF | PDF text extraction |
 | NumPy | Numerical operations |
-| python-dotenv | Environment variable management |
 
-## 🧠 How It Works
+## ⚙️ How It Works
 
-1. User uploads a PDF document.
-2. DocuMind extracts the document text.
-3. The document is divided into smaller chunks.
-4. Sentence Transformers generates embeddings.
-5. ChromaDB stores the document chunks and embeddings.
-6. Google Gemini generates summaries and extracts information.
-7. For document questions, relevant chunks are retrieved and provided to Gemini.
-8. The application returns an answer with source-page references.
+1. Upload a PDF document.
+2. Extract text from the PDF.
+3. Divide extracted text into smaller chunks.
+4. Generate embeddings for document chunks.
+5. Store embeddings in ChromaDB.
+6. Retrieve relevant information based on user questions.
+7. Generate answers using Google Gemini.
+8. Display answers with source page references.
 
 ## 📂 Project Structure
 
 ```text
-DocuMind/
+Project-02-AI-Document-Intelligence/
 │
 ├── app.py
 ├── requirements.txt
-├── .gitignore
 ├── README.md
+├── .gitignore
 │
 ├── documents/
 │   ├── SAMPLE BUSINESS INVOICE.pdf
 │   └── SAMPLE BUSINESS INVOICE.docx
 │
 └── utils/
+    ├── pdf_reader.py
+    ├── gemini_client.py
     ├── chunker.py
     ├── embedding.py
-    ├── gemini_client.py
-    ├── pdf_reader.py
-    ├── vector_store.py
-    └── vector_store_backup.py
+    └── vector_store.py
 ```
 
-## ⚙️ Installation and Setup
+*Note: The application currently processes PDF documents. The DOCX file is included as a sample reference.*
 
-### 1. Clone the repository
+## 💻 Installation and Setup
+
+Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Project-02-AI-Document-Intelligence
+git clone https://github.com/asmarafiq246/-DocuMind-AI-Document-Intelligence.git
 ```
 
-### 2. Create a virtual environment
+Navigate to the project directory:
+
+```bash
+cd -DocuMind-AI-Document-Intelligence
+```
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the environment
-
-Windows PowerShell:
+Activate the environment on Windows:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure the Gemini API key
+Create a `.env` file in the project root and add your Gemini API key:
 
-Create a `.env` file in the project root:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
+```text
+GEMINI_API_KEY=your_api_key_here
 ```
 
-Never publish your actual API key.
-
-### 6. Run the application
+Run the application:
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal.
-
-## 🧪 Sample Testing
-
-DocuMind has been tested with fictional sample invoice documents.
-
-Example capabilities:
-
-- Identify the supplier.
-- Extract invoice numbers and dates.
-- Identify payment status.
-- Extract subtotal, tax, and grand total.
-- Answer questions about invoice information.
-- Provide source-page references.
-
 ## 🔐 Security
 
-- API keys are stored locally in `.env`.
-- Environment files are excluded through `.gitignore`.
-- Local virtual environments and ChromaDB storage are excluded from version control.
+- API keys are stored in environment variables.
+- The `.env` file is excluded from GitHub using `.gitignore`.
+- Never publish API keys or other confidential information.
 
 ## 🎯 Project Objective
 
-The objective of DocuMind is to demonstrate practical Applied AI skills through document intelligence, Large Language Models (LLMs), embeddings, vector databases, and Retrieval-Augmented Generation (RAG).
+The objective of DocuMind is to demonstrate how Generative AI, Retrieval-Augmented Generation (RAG), vector databases, and document processing can be combined to build practical AI-powered business applications.
 
 ## 👩‍💻 Developer
 
-**Developed as an Applied AI Portfolio Project.**
+**Applied AI Portfolio — Project 02**
 
-Built using Python, Google Gemini, Streamlit, and ChromaDB.
+Built with Python, Generative AI, and RAG technology.
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
